@@ -1,0 +1,402 @@
+@font-face {
+    font-family: "sisa";
+    src: url(..//font/Resume.ttf);
+}
+
+ /* --- تنظیمات اولیه و فونت‌ها --- */
+body {
+    margin: 0;
+    font-family: 'Tahoma', sans-serif; /* یا یه فونت فارسی بهتر اگه داری */
+    direction: rtl; /* راست به چپ برای زبان فارسی */
+    background-color: #e0f7fa; /* یه بک‌گراند آبی ملایم و آرامش‌بخش */
+    background-image: url('your-beautiful-background.jpg'); /* اینجا لینک عکس بک‌گراند خفنت رو بذار! */
+    background-size: cover; /* عکس کل صفحه رو بپوشونه */
+    background-attachment: fixed; /* عکس ثابت بمونه موقع اسکرول */
+    background-position: center; /* عکس وسط باشه */
+    color: #333;
+    overflow-x: hidden; /* جلوگیری از اسکرول افقی */
+  }
+  
+  /* --- کانتینر اصلی صفحه --- */
+  .container {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  /* --- سایدبار (لیست سمت راست) --- */
+  .sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background-color: rgba(44, 62, 80, 0.9); /* رنگ تیره با کمی شفافیت */
+    color: white;
+    position: fixed;
+    right: 0;
+    top: 0;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3); /* سایه سمت چپ برای تفکیک */
+    z-index: 1000; /* مطمئن شیم روی همه چی باشه */
+  }
+  
+  .profile-container {
+    margin-bottom: 25px;
+  }
+  
+  .profile-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #3498db; /* حاشیه آبی */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7); /* سایه قوی‌تر برای عکس */
+  }
+  
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+  
+  .nav-list li {
+    margin-bottom: 18px;
+  }
+  
+  .nav-list a {
+    text-decoration: none;
+    color: #ecf0f1;
+    font-size: 1.15em;
+    font-weight: 500;
+    padding: 12px 20px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    background: rgba(52, 73, 94, 0.6); /* پس‌زمینه کمی شفاف برای لینک‌ها */
+  }
+  
+  .nav-list a:hover {
+    background-color: #3498db; /* آبی جذاب */
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4); /* سایه موقع هاور */
+  }
+  
+  /* --- محتوای اصلی صفحه --- */
+  .main-content {
+    flex-grow: 1;
+    padding: 40px;
+    padding-right: 320px; /* فضای خالی به اندازه سایدبار + یه کم padding */
+    max-width: calc(100% - 280px);
+    box-sizing: border-box;
+    text-align: right; /* متن‌ها راست‌چین */
+  }
+  
+  .content-section {
+    background-color: rgba(255, 255, 255, 0.85); /* پس‌زمینه کمی شفاف برای بخش‌ها */
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 15px; /* گوشه‌های گردتر */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* سایه ملایم */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .content-section:hover {
+    transform: translateY(-5px); /* یه حرکت کوچیک رو به بالا موقع هاور */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* سایه قوی‌تر موقع هاور */
+  }
+  
+  .content-section h2 {
+    color: #2c3e50;
+    font-size: 2.3em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 4px solid #3498db;
+    padding-bottom: 12px;
+    display: inline-block;
+    padding-right: 15px; /* یه کم فاصله از راست */
+    position: relative; /* برای خط زیرش */
+  }
+  .content-section h2::after {
+    content: '\f00c'; /* یه تیک خوشگل! */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #3498db;
+    position: absolute;
+    right: -5px; /* تنظیم موقعیت */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+  }
+  
+  
+  .content-section p, .content-section ul {
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: #444;
+  }
+  
+  .content-section ul {
+    padding-right: 30px; /* فاصله از راست برای لیست‌ها */
+  }
+  .content-section ul li {
+    margin-bottom: 10px;
+  }
+  
+  
+  /* --- استایل برای بخش شبکه‌های اجتماعی --- */
+  .social-icons h2 {
+    text-align: center;
+    border-bottom: none;
+    margin-bottom: 30px;
+  }
+  
+  .social-links {
+    display: flex;
+    justify-content: center; /* وسط چین کردن آیکون‌ها */
+    gap: 25px; /* فاصله بین آیکون‌ها */
+    flex-wrap: wrap; /* اگر زیاد باشن بیان ردیف پایین */
+  }
+  
+  .social-links a {
+    font-size: 2.8em; /* اندازه خیلی بزرگ برای آیکون‌ها */
+    color: #2c3e50; /* رنگ اصلی آیکون‌ها */
+    transition: color 0.3s ease, transform 0.3s ease;
+    background: none; /* پس‌زمینه لینک رو حذف می‌کنیم */
+    padding: 0; /* padding لینک رو حذف می‌کنیم */
+    display: inline-block; /* مهم برای transform */
+  }
+  
+  .social-links a:hover {
+    color: #3498db; /* رنگ آبی موقع هاور */
+    transform: scale(1.15); /* بزرگ شدن موقع هاور */
+  }
+  
+  /* --- واکنش‌گرا برای موبایل --- */
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll; /* بک‌گراند موقع اسکرول حرکت کنه */
+    }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      box-shadow: none;
+      padding: 15px;
+      order: 1;
+      background-color: rgba(44, 62, 80, 0.95); /* کمی تیره‌تر در موبایل */
+    }
+    .profile-image {
+      width: 90px;
+      height: 90px;
+      border: 3px solid #3498db;
+    }
+    .nav-list a {
+      font-size: 1em;
+      padding: 10px 15px;
+      border-radius: 6px;
+      background: rgba(52, 73, 94, 0.7);
+    }
+    .nav-list a:hover {
+      transform: none;
+      background-color: #3498db;
+    }
+  
+    .main-content {
+      padding: 20px;
+      padding-right: 20px;
+      max-width: 100%;
+      width: 100%;
+      order: 2;
+    }
+    .content-section {
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .content-section h2 {
+      font-size: 1.8em;
+      padding-right: 10px;
+    }
+    .content-section h2::after {
+      right: -2px;
+    }
+  
+    /* استایل آیکون‌ها در موبایل */
+    .social-links {
+      gap: 15px;
+      justify-content: space-around; /* پخش شدن بهتر در صفحه */
+    }
+    .social-links a {
+      font-size: 2.2em; /* کمی کوچکتر */
+    }
+  }
+
+
+  /* ---------- استایل‌های عمومی و دکمه همبرگری ---------- */
+.menu-toggle {
+    display: none; /* در حالت عادی مخفی است، در موبایل نمایش داده می‌شود */
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 30px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 3000; /* بالای همه چی */
+  }
+  
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff; /* رنگ خطوط */
+    margin-bottom: 4px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .main-content {
+    transition: margin-right 0.35s ease; /* انیمیشن برای جابجایی محتوا */
+    padding-right: 20px; /* فضای خالی سمت راست */
+    margin-right: 250px; /* فضای خالی به اندازه عرض سایدبار */
+  }
+  
+  /* ---------- استایل بخش مهارت‌ها ---------- */
+  .content-section h2 {
+    margin-bottom: 20px;
+    color: #ddd;
+    border-bottom: 2px solid #333;
+    padding-bottom: 8px;
+  }
+  
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* فاصله بین کارت‌ها */
+    justify-content: center; /* چیدمان در وسط */
+  }
+  
+  .skill-pill {
+    background-color: #2a2a2a; /* رنگ پس‌زمینه کارت */
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 250px; /* عرض هر کارت */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .skill-pill:hover {
+    transform: translateY(-8px); /* کمی بالا بیاد */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  }
+  
+  .skill-pill i {
+    font-size: 2.5rem; /* اندازه آیکون */
+    color: #00bcd4; /* رنگ آیکون */
+  }
+  
+  .skill-info {
+    flex-grow: 1;
+  }
+  
+  .skill-bar {
+    width: 100%;
+    background-color: #444;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    height: 15px;
+    margin-bottom: 8px;
+  }
+  
+  .skill-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: #00bcd4; /* رنگ نوار پیشرفت */
+    border-radius: 5px;
+  }
+  
+  .skill-number {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 3px;
+    padding: 2px 5px;
+  }
+  
+  .skill-pill p {
+    margin: 0;
+    color: #eee;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  
+  /* ---------- موبایل: سایدبار تبدیل به نوبار ---------- */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block; /* نمایش دکمه در موبایل */
+    }
+  
+    .main-content {
+      margin-right: 0; /* حذف margin سمت راست */
+      width: 100%;
+      padding: 18px; /* تنظیم padding برای موبایل */
+    }
+  
+    .sidebar {
+      width: 100%; /* عرض کامل */
+      min-height: auto;
+      position: fixed;
+      top: -110%; /* مخفی کردن در بالای صفحه */
+      right: 0;
+      left: 0;
+      padding: 16px 12px;
+      transition: top 0.35s ease; /* انیمیشن نرم برای باز شدن */
+      z-index: 2500; /* اطمینان از روی همه عناصر بودن */
+      background-color: #1e1e1e; /* رنگ پس‌زمینه نوبار */
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+  
+    /* وقتی کلاس open اضافه شد، سایدبار بیاد بالا */
+    .sidebar.open {
+      top: 0;
+    }
+  
+    .profile-image {
+      width: 92px;
+      height: 92px;
+    }
+  
+    .nav-list a {
+      text-align: center; /* وسط چین کردن لینک‌های منو */
+      padding: 12px 0;
+    }
+  
+    .content-section h2 {
+      font-size: 1.75rem; /* اندازه تیتر سکشن‌ها در موبایل */
+    }
+  
+    /* استایل کارت‌های مهارت در موبایل */
+    .skill-pill {
+      width: 100%; /* کارت‌ها تمام عرض را بگیرند */
+      max-width: 400px; /* اما حداکثر عرض مشخصی داشته باشند */
+      margin: 0 auto; /* وسط چین شوند */
+    }
+  }
+  
+  
